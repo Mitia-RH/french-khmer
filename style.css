@@ -1,0 +1,90 @@
+:root {
+  --bg:#f4f7f6; --card:white; --ink:#142f36; --muted:#526971;
+  --line:#dce6e4; --main:#096964; --on:white; --fr:#eaf2ff; --en:#fff1e6;
+  --ok:#d2f4df; --no:#ffe0dc;
+}
+@media (prefers-color-scheme:dark) {
+  :root {
+    color-scheme:dark;
+    --bg:#0e1e23; --card:#192e34; --ink:#f1faf9; --muted:#b6cdcc;
+    --line:#365156; --main:#82ded1; --on:#10302f; --fr:#233e61; --en:#503427;
+    --ok:#185238; --no:#672e2c;
+  }
+}
+* {box-sizing:border-box}
+html {font-size:19px}
+html.big {font-size:24px}
+body {margin:0; background:var(--bg); color:var(--ink); font:1rem/1.7 "Noto Sans Khmer","Khmer OS",sans-serif}
+main {max-width:980px; margin:auto; padding:calc(16px + env(safe-area-inset-top)) 16px calc(32px + env(safe-area-inset-bottom))}
+main.lesson {max-width:720px}
+button,input {font:inherit; color:inherit; min-width:0}
+button,.search,article {
+  border:1px solid var(--line); background:var(--card); border-radius:16px;
+  box-shadow:0 3px 8px #103e3e06; padding:12px;
+}
+button {display:flex; align-items:center; justify-content:center; gap:8px; min-height:48px; cursor:pointer; overflow-wrap:anywhere}
+button:focus-visible,.search:focus-within {outline:3px solid var(--main); outline-offset:3px}
+button:active {transform:scale(.98)}
+@media(hover:hover) {button:hover:not(:disabled) {border-color:var(--main); box-shadow:0 4px 14px #18534b15}}
+svg {width:23px; height:23px; flex:none}
+header {
+  position:relative; isolation:isolate; overflow:hidden; padding:24px; border-radius:24px;
+  background:linear-gradient(115deg,#073e44,#0b716a 68%,#20968b); color:white;
+  display:flex; flex-direction:column; justify-content:center; min-height:170px;
+}
+header img {position:absolute; right:0; bottom:0; height:100%; max-width:48%; object-fit:contain; object-position:right bottom; z-index:-1}
+h1,h2 {line-height:1.6; margin:0; font-size:1.25rem}
+header h1 {width:61%; font-size:1.5rem}
+header small {color:#b6f4e3; margin-top:6px; font-size:.84rem}
+.row {display:flex; align-items:center; gap:10px; margin:14px 0}
+.row button {flex:1; font-size:.92rem; padding:9px 4px; border-radius:12px}
+.on,.next {background:var(--main); color:var(--on); border-color:var(--main)}
+.search {display:flex; align-items:center; gap:10px; color:var(--muted); padding:0 15px; flex:1; min-width:0}
+input {background:none; border:none; outline:none; width:100%; color:var(--ink); height:54px}
+input::placeholder {color:var(--muted); opacity:1}
+.size {font-family:sans-serif; min-height:56px}
+h2 {font-size:1.08rem; margin:22px 0 12px}
+.grid {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px}
+.grid button {flex-direction:column; font-weight:bold; padding:18px 8px; gap:5px}
+.tile {display:grid; place-items:center; background:#daf4ec; color:#087668; border-radius:17px; width:54px; height:54px; margin-bottom:5px}
+.tile svg {width:30px; height:30px}
+.grid button:nth-child(4n+2) .tile {background:#fff0d6; color:#ac5d0c}
+.grid button:nth-child(4n+3) .tile {background:#e8edff; color:#495fc0}
+.grid button:nth-child(4n) .tile {background:#ffe5e7; color:#b84056}
+small {font-size:.78rem; font-weight:400; color:var(--muted)}
+.back {border:0; background:none; color:var(--main); padding:0; box-shadow:none; margin-bottom:10px}
+article {text-align:center; margin-bottom:14px; padding:18px}
+.km {font-size:1.2rem; font-weight:bold}
+.say,.ans,.next {width:100%; margin-top:12px; font-size:1.12rem; text-align:left; justify-content:flex-start}
+.say {border:0; gap:14px}
+.say small {margin-left:auto}
+.fr {background:var(--fr)}
+.en {background:var(--en)}
+.next {justify-content:center}
+.ok {background:var(--ok)}
+.no {background:var(--no)}
+.ans:disabled {opacity:1; color:var(--ink); cursor:default}
+.ans svg {margin-left:auto}
+progress {accent-color:var(--main); width:100%; height:12px; margin-bottom:14px}
+.feedback {text-align:center; margin-top:12px; font-weight:bold}
+.audio {position:sticky; top:8px; background:var(--ink); color:var(--card); text-align:center; border-radius:10px}
+.audio:not(:empty) {padding:8px; margin-bottom:12px}
+@media(max-width:800px) {.grid {grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:600px) {
+  main {padding-inline:12px}
+  header {padding:16px; min-height:140px}
+  header h1 {font-size:1.12rem}
+  header img {max-width:43%}
+  header small {font-size:.74rem; width:60%}
+  .grid {grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px}
+  .row {gap:6px; margin:10px 0}
+  .row button {font-size:.86rem}
+  .row svg:not(.search svg) {display:none}
+  article {padding:12px}
+}
+@media(max-width:380px) {
+  .big .grid {grid-template-columns:1fr}
+  .big .row {flex-wrap:wrap}
+  .big .row button {flex-basis:40%}
+  .big .size {flex:0 0 auto}
+}
