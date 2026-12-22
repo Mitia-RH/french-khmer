@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="km">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>រៀនភាសាបារាំង និងអង់គ្លេស</title>
+<meta name="claude:search" content="A simple phrasebook and quiz for Khmer speakers learning French and English. Big buttons play each word aloud. Topics cover everyday expressions, the body, the home, time, weather, clothes, greetings, asking for help, health, food, shopping, family, numbers and days.">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f7f6;--card:#fff;--ink:#15282b;--line:#bcd3cf;--main:#0b6a66;--on:#fff;--fr:#e3ecfb;--en:#fbe8ee;--ok:#cdeed3;--no:#f8d3cd;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f1d1f;--card:#192c2f;--ink:#eef6f4;--line:#3a5559;--main:#6fd0c6;--on:#08211f;--fr:#1f3354;--en:#47262f;--ok:#1f5130;--no:#632e28;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#0f1d1f;--card:#192c2f;--ink:#eef6f4;--line:#3a5559;--main:#6fd0c6;--on:#08211f;--fr:#1f3354;--en:#47262f;--ok:#1f5130;--no:#632e28;color-scheme:dark}
+*{box-sizing:border-box}
+html{font-size:20px}html.big{font-size:25px}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Khmer","Khmer OS",sans-serif;line-height:1.7}
+main{max-width:34rem;margin:auto;padding:.8rem}
+h1{font-size:1.35rem;margin:.4rem 0 .8rem}
+button{font:inherit;color:inherit;background:var(--card);border:2px solid var(--line);border-radius:.8rem;padding:.6rem .8rem;min-height:3rem;cursor:pointer}
+button:focus-visible{outline:4px solid var(--main);outline-offset:2px}
+.row{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem}.row>button{flex:1}
+.on{background:var(--main);color:var(--on);border-color:var(--main)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
+.grid button{display:flex;flex-direction:column;align-items:center;font-weight:700;padding:1rem .4rem}
+.ico{font-size:2.4rem;line-height:1.3}
+article{background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:.8rem;margin-bottom:.8rem;text-align:center}
+.km{font-size:1.3rem;font-weight:700}
+.say{display:block;width:100%;margin-top:.5rem;text-align:left;font-size:1.15rem;border:0}
+.fr{background:var(--fr)}.en{background:var(--en)}
+.ans{display:block;width:100%;margin-bottom:.6rem;font-size:1.2rem}
+.ok{background:var(--ok)}.no{background:var(--no)}
+#msg{text-align:center;min-height:2rem;font-weight:700}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// [icon, Khmer title, items: "Khmer|French|English"]
+const T=[
+["💬","ឃ្លាប្រើប្រចាំថ្ងៃ",["សុខសប្បាយទេ?|Ça va ?|How is it going?","ខ្ញុំសុខសប្បាយ អរគុណ|Ça va bien, merci|I’m good, thank you","រីករាយដែលបានជួប|Enchantée|Nice to meet you","សាយ័ណ្ហសួស្តី|Bonsoir|Good evening","រាត្រីសួស្តី|Bonne nuit|Good night","សូមឱ្យមានថ្ងៃល្អ|Bonne journée|Have a nice day","ជួបគ្នាពេលក្រោយ|À bientôt|See you soon","ជួបគ្នាថ្ងៃស្អែក|À demain|See you tomorrow","មិនអីទេ (ឆ្លើយពាក្យអរគុណ)|De rien|You’re welcome","មិនអីទេ|Ce n’est pas grave|It’s okay","យល់ព្រម|D’accord|Okay","ប្រាកដហើយ|Bien sûr|Of course","ខ្ញុំមិនដឹងទេ|Je ne sais pas|I don’t know","សូមរង់ចាំបន្តិច|Un instant, s’il vous plaît|One moment, please","សូមនិយាយម្តងទៀត|Pouvez-vous répéter ?|Can you repeat that?","ខ្ញុំចង់បាន…|Je voudrais…|I would like…","អ្នកមាន…ទេ?|Est-ce que vous avez… ?|Do you have…?","ឆ្ញាញ់ណាស់|C’est très bon|It’s very good","ថ្លៃពេក|C’est trop cher|It’s too expensive","ខ្ញុំគ្រាន់តែមើល|Je regarde seulement|I’m just looking","សូមគិតលុយ|L’addition, s’il vous plaît|The bill, please"]],
+["👋","ការស្វាគមន៍",["ជំរាបសួរ|Bonjour|Hello","លាហើយ|Au revoir|Goodbye","អរគុណ|Merci|Thank you","សូម|S’il vous plaît|Please","ចាស|Oui|Yes","ទេ|Non|No","សុំទោស|Pardon|Excuse me","តើអ្នកសុខសប្បាយទេ?|Comment allez-vous ?|How are you?","ខ្ញុំសុខសប្បាយ|Je vais bien|I am fine","ខ្ញុំឈ្មោះ…|Je m’appelle…|My name is…"]],
+["🙋","សុំជំនួយ",["ខ្ញុំមិនយល់ទេ|Je ne comprends pas|I don’t understand","សូមនិយាយយឺតៗ|Parlez lentement, s’il vous plaît|Please speak slowly","សូមជួយខ្ញុំផង|Aidez-moi, s’il vous plaît|Please help me","ខ្ញុំវង្វេងផ្លូវ|Je suis perdue|I am lost","បន្ទប់ទឹកនៅឯណា?|Où sont les toilettes ?|Where is the toilet?","សូមទូរស័ព្ទទៅកូនខ្ញុំ|Appelez mon enfant, s’il vous plaît|Please call my child"]],
+["🏥","សុខភាព",["ខ្ញុំឈឺ|Je suis malade|I am sick","ខ្ញុំឈឺក្បាល|J’ai mal à la tête|I have a headache","ខ្ញុំឈឺពោះ|J’ai mal au ventre|I have a stomach ache","គ្រូពេទ្យ|Le médecin|The doctor","ថ្នាំ|Le médicament|The medicine","ឱសថស្ថាន|La pharmacie|The pharmacy","មន្ទីរពេទ្យ|L’hôpital|The hospital","សូមហៅរថពេទ្យ|Appelez une ambulance|Call an ambulance"]],
+["🍚","អាហារ",["ទឹក|L’eau|Water","បាយ|Le riz|Rice","នំប៉័ង|Le pain|Bread","ត្រី|Le poisson|Fish","សាច់មាន់|Le poulet|Chicken","បន្លែ|Les légumes|Vegetables","ផ្លែឈើ|Les fruits|Fruit","តែ|Le thé|Tea","កាហ្វេ|Le café|Coffee"]],
+["🛒","ទិញអីវ៉ាន់ និងធ្វើដំណើរ",["នេះតម្លៃប៉ុន្មាន?|C’est combien ?|How much is this?","ផ្សារ|Le marché|The market","ហាង|Le magasin|The shop","ធនាគារ|La banque|The bank","ឡានក្រុង|Le bus|The bus","រថភ្លើង|Le train|The train","ផ្ទះ|La maison|The house"]],
+["👪","គ្រួសារ",["គ្រួសារ|La famille|The family","ម្តាយ|La mère|Mother","ឪពុក|Le père|Father","ប្តី|Le mari|Husband","កូនប្រុស|Le fils|Son","កូនស្រី|La fille|Daughter","ចៅ|Les petits-enfants|Grandchildren","មិត្តភក្តិ|Un ami|A friend"]],
+["🔢","លេខ",["១|un|one","២|deux|two","៣|trois|three","៤|quatre|four","៥|cinq|five","៦|six|six","៧|sept|seven","៨|huit|eight","៩|neuf|nine","១០|dix|ten"]],
+["📅","ថ្ងៃ",["ថ្ងៃនេះ|Aujourd’hui|Today","ថ្ងៃស្អែក|Demain|Tomorrow","ថ្ងៃច័ន្ទ|Lundi|Monday","ថ្ងៃអង្គារ|Mardi|Tuesday","ថ្ងៃពុធ|Mercredi|Wednesday","ថ្ងៃព្រហស្បតិ៍|Jeudi|Thursday","ថ្ងៃសុក្រ|Vendredi|Friday","ថ្ងៃសៅរ៍|Samedi|Saturday","ថ្ងៃអាទិត្យ|Dimanche|Sunday"]],
+["🧍","រាងកាយ",["ក្បាល|La tête|Head","ភ្នែក|Les yeux|Eyes","ត្រចៀក|L’oreille|Ear","មាត់|La bouche|Mouth","ធ្មេញ|Les dents|Teeth","ដៃ|La main|Hand","ជើង|La jambe|Leg","ខ្នង|Le dos|Back","បេះដូង|Le cœur|Heart"]],
+["🏠","ក្នុងផ្ទះ",["បន្ទប់គេង|La chambre|Bedroom","ផ្ទះបាយ|La cuisine|Kitchen","គ្រែ|Le lit|Bed","តុ|La table|Table","កៅអី|La chaise|Chair","ទ្វារ|La porte|Door","បង្អួច|La fenêtre|Window","កូនសោ|La clé|Key","ទូរស័ព្ទ|Le téléphone|Telephone"]],
+["🕒","ពេលវេលា",["ម៉ោងប៉ុន្មានហើយ?|Quelle heure est-il ?|What time is it?","ពេលព្រឹក|Le matin|Morning","ពេលរសៀល|L’après-midi|Afternoon","ពេលល្ងាច|Le soir|Evening","ម្សិលមិញ|Hier|Yesterday","ឥឡូវនេះ|Maintenant|Now"]],
+["🌦️","អាកាសធាតុ និងសម្លៀកបំពាក់",["ក្តៅ|Il fait chaud|It’s hot","ត្រជាក់|Il fait froid|It’s cold","ភ្លៀង|Il pleut|It’s raining","អាវ|La chemise|Shirt","ខោ|Le pantalon|Trousers","ស្បែកជើង|Les chaussures|Shoes","អាវរងា|Le manteau|Coat"]],
+["💯","លេខធំ",["២០|vingt|twenty","៣០|trente|thirty","៤០|quarante|forty","៥០|cinquante|fifty","១០០|cent|one hundred"]]];
+const app=document.getElementById("app");
+let lang="both",slow=true,topic=null,quiz=false;
+try{if(localStorage.getItem("big"))document.documentElement.classList.add("big");lang=localStorage.getItem("lang")||"both"}catch(e){}
+const save=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function say(text,code){
+  if(!window.speechSynthesis){alertBox();return}
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text.replace("…",""));
+  u.lang=code;u.rate=slow?.65:.95;
+  const v=speechSynthesis.getVoices().find(v=>v.lang.replace("_","-").startsWith(code.slice(0,2)));
+  if(v)u.voice=v;
+  speechSynthesis.speak(u);
+}
+function alertBox(){const m=document.getElementById("msg");if(m)m.textContent="🔇 ទូរស័ព្ទនេះមិនអាចបញ្ចេញសំឡេងបានទេ"}
+function el(tag,cls,text,click){const e=document.createElement(tag);e.className=cls||"";e.textContent=text||"";if(click)e.onclick=click;return e}
+function row(...b){const r=el("div","row");r.append(...b);return r}
+function home(){
+  topic=null;app.replaceChildren(el("h1","","រៀនភាសាបារាំង និងអង់គ្លេស"));
+  app.append(row(...[["fr","🇫🇷 បារាំង"],["en","🇬🇧 អង់គ្លេស"],["both","ទាំងពីរ"]].map(([k,n])=>el("button",lang==k?"on":"",n,()=>{lang=k;save("lang",k);home()}))));
+  app.append(row(el("button","","🔍 អក្សរធំ / តូច",()=>save("big",document.documentElement.classList.toggle("big")?"1":""))));
+  const g=el("div","grid");
+  T.forEach(t=>{const b=el("button","",null,()=>{topic=t;quiz=false;show()});b.append(el("span","ico",t[0]),el("span","",t[1]));g.append(b)});
+  app.append(g);scrollTo(0,0);
+}
+const codes=()=>lang=="both"?["fr-FR","en-GB"]:[lang=="fr"?"fr-FR":"en-GB"];
+function sayBtn(p,code,cls){const fr=code=="fr-FR",t=p[fr?1:2];const b=el("button",cls+" "+(fr?"fr":"en"),"🔊 "+(fr?"🇫🇷 ":"🇬🇧 ")+t,()=>say(t,code));b.lang=code;return b}
+function head(){
+  app.replaceChildren(row(el("button","","⬅️ ត្រឡប់ក្រោយ",home)),el("h1","",topic[0]+" "+topic[1]),
+  row(el("button",quiz?"":"on","📖 រៀន",()=>{quiz=false;show()}),el("button",quiz?"on":"","❓ លេងសំណួរ",()=>{quiz=true;show()}),el("button",slow?"on":"","🐢 យឺត",e=>{slow=!slow;e.currentTarget.classList.toggle("on")})),el("div","","")) ;
+  app.lastChild.id="msg";
+}
+function show(){
+  head();scrollTo(0,0);
+  if(quiz)return ask();
+  topic[2].forEach(s=>{const p=s.split("|"),a=el("article");a.append(el("div","km",p[0]),...codes().map(c=>sayBtn(p,c,"say")));app.append(a)});
+}
+let last;
+function ask(){
+  head();
+  const all=topic[2].map(s=>s.split("|")),mix=a=>a.map(x=>[Math.random(),x]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  const right=mix(all.filter(p=>p[0]!=last))[0];last=right[0];
+  const c=mix(codes())[0],i=c=="fr-FR"?1:2;
+  const q=el("article");q.append(el("div","km",right[0]),el("div","",c=="fr-FR"?"🇫🇷 ជាភាសាបារាំង?":"🇬🇧 ជាភាសាអង់គ្លេស?"));app.append(q);
+  mix([right,...mix(all.filter(p=>p!=right)).slice(0,2)]).forEach(p=>{
+    const b=el("button","ans",p[i],()=>{
+      say(p[i],c);
+      const m=document.getElementById("msg");
+      if(p==right){b.classList.add("ok");m.textContent="🎉 ល្អណាស់!";if(!app.querySelector(".next"))app.append(el("button","ans on next","➡️ បន្ទាប់",ask))}
+      else{b.classList.add("no");m.textContent="🙂 ព្យាយាមម្តងទៀត"}
+    });b.lang=c;app.append(b)});
+}
+home();
+</script>
+</body>
+</html>
